@@ -70,29 +70,46 @@
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="effective">Effective date: 25 September 2026</p>
+  <p class="effective">Effective date: 25 November 2026</p>
 
   <div class="lede">
     <strong>Subyssos does not collect, transmit, or share any of your personal data.</strong>
-    Everything stays on your device. We have no servers.
+    Your subscriptions, settings, and rates stay on your device, and we have no servers. The only
+    network request the app can make is an optional exchange-rate refresh that you trigger
+    yourself.
   </div>
 
   <p>Subyssos is a local-first subscription manager for Android, published by Bored Devs Studio.
   This policy explains what happens to your information when you use the app.</p>
 
   <h2>Information we collect</h2>
-  <p>None. Subyssos has no user accounts, no sign-in, and no backend. The app is built without the
-  Android <code>INTERNET</code> permission, so it cannot send data off your device.</p>
+  <p>None. Subyssos has no user accounts, no sign-in, no analytics, and no backend of ours. The
+  app can use the network for one optional feature only — refreshing exchange rates — and that
+  request carries no personal information about you (see below).</p>
 
   <h2>Information stored on your device</h2>
   <p>To do its job, the app stores the following locally on your device only:</p>
   <ul>
     <li>The subscriptions you add — name, plan, amount, currency, billing period, dates, category,
     notes, and any alert or reminder settings.</li>
-    <li>Your app preferences — for example reminder lead time, budget, and display options.</li>
+    <li>Your app preferences — for example reminder lead time, budget, display options, and the
+    exchange rates you enter or fetch.</li>
   </ul>
   <p>This information is kept in the app's private storage (a local database and preferences).
   It is never uploaded to us or to anyone else.</p>
+
+  <h2>Exchange-rate lookups (optional)</h2>
+  <p>Subyssos is designed to work fully offline; everything above is computed on your device from
+  the rates it has stored. The one feature that uses the network is the
+  <strong>Update rates now</strong> button in Settings, which you choose to press. It requests
+  the latest public reference rates from <a href="https://www.exchangerate-api.com/">open.er-api.com</a>
+  — a keyless exchange-rate service — sending only the currency code you selected as your display
+  currency (for example <span class="mono">EUR</span>).</p>
+  <p>No account, device or advertising identifier, or content of your subscriptions is sent. As
+  with any HTTPS request, the provider receives the technical information needed to serve the
+  response, such as your IP address; we never receive, log, or store that. The rates it returns
+  are saved only on your device. If you never press the button, the app makes no network
+  requests.</p>
 
   <h2>Notifications</h2>
   <p>Renewal reminders are generated locally on your device using Android's WorkManager.
@@ -105,7 +122,9 @@
   never receive a copy. You can disable backups in your device settings.</p>
 
   <h2>Analytics, ads, and tracking</h2>
-  <p>None. The app contains no analytics, advertising, crash-reporting, or tracking SDKs.</p>
+  <p>None. The app contains no analytics, advertising, crash-reporting, or tracking SDKs. The
+  exchange-rate lookup described above is a single request for public rates and carries no
+  analytics or tracking identifiers.</p>
 
   <h2>Third-party names and logos</h2>
   <p>The app shows service names and logos (for example Netflix, Spotify, or Greek providers) so you
