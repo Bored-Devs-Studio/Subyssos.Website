@@ -4,9 +4,8 @@ import { PRIVACY_EFFECTIVE, PUBLISHER, SUPPORT_EMAIL } from '../site'
 import '../styles/legal.css'
 
 /**
- * Ported verbatim from the previous static policy page (policy/index.html
- * in git history) - the wording matches the app's Play data-safety
- * declarations, so it must not be rewritten.
+ * The wording matches the app's Play data-safety declarations and the Google OAuth
+ * consent screen (Drive appdata backup), so it must stay in sync with the app.
  */
 export default function Privacy() {
   usePageMeta(
@@ -22,8 +21,8 @@ export default function Privacy() {
         <>
           <strong>Subyssos does not collect, transmit, or share any of your personal data.</strong>{' '}
           Your subscriptions, settings, and rates stay on your device, and we have no servers. The
-          only network request the app can make is an optional exchange-rate refresh that you
-          trigger yourself.
+          app makes network requests only for two optional features you trigger yourself: an
+          exchange-rate refresh, and a backup to your own Google Drive.
         </>
       }
     >
@@ -35,8 +34,9 @@ export default function Privacy() {
       <h2>Information we collect</h2>
       <p>
         None. Subyssos has no user accounts, no sign-in, no analytics, and no backend of ours. The
-        app can use the network for one optional feature only (refreshing exchange rates), and
-        that request carries no personal information about you (see below).
+        app can use the network only for two optional features (refreshing exchange rates and
+        backing up to your own Google Drive, both described below), and those requests carry no
+        personal information beyond what each feature needs to work.
       </p>
 
       <h2>Information stored on your device</h2>
@@ -82,17 +82,40 @@ export default function Privacy() {
 
       <h2>Backups</h2>
       <p>
-        If you have Android's device backup enabled (a feature of your Google account and device
-        settings), Android may include the app's local data in your device backup. That backup is
-        handled by the operating system and your Google account under Google's terms; we have no
-        access to it and never receive a copy. You can disable backups in your device settings.
+        <strong>Android's cloud device backup is switched off for this app.</strong> Your
+        subscription data is never included in the backups Google makes of your device. When you
+        set up a new phone, a direct device-to-device transfer can move the app's data from your
+        old phone, which happens between your devices at your initiative and is not stored in the
+        cloud by the app.
+      </p>
+      <p>
+        The app also has its own backup feature, and it acts only when you ask it to:
+      </p>
+      <ul>
+        <li>
+          <strong>Export to a file</strong> writes a backup file to a location you pick with the
+          system file picker. That file is yours; where it goes and who can reach it is under your
+          control.
+        </li>
+        <li>
+          <strong>Back up to Google Drive</strong> sends the backup file (your subscriptions,
+          history, and settings) to a hidden, app-only folder in your{' '}
+          <strong>own Google Drive</strong> over an encrypted connection. The backup stays in your
+          Drive; we never receive or hold a copy of it. To show which account the backup belongs
+          to, the app reads the email address of the Google account you chose. You can remove the
+          app's access or delete the backup at any time from your Google Account's third-party
+          access and Drive app-data settings.
+        </li>
+      </ul>
+      <p>
+        If you never use these features, the only possible network request remains the
+        exchange-rate refresh described above.
       </p>
 
       <h2>Analytics, ads, and tracking</h2>
       <p>
         None. The app contains no analytics, advertising, crash-reporting, or tracking SDKs. The
-        exchange-rate lookup described above is a single request for public rates and carries no
-        analytics or tracking identifiers.
+        requests described above carry no analytics or tracking identifiers.
       </p>
 
       <h2>Third-party names and logos</h2>
@@ -124,8 +147,11 @@ export default function Privacy() {
           <span className="mono">Settings → Apps → Subyssos → Storage → Clear data</span>.
         </li>
         <li>
-          Uninstall the app to remove all of its local data from your device (subject to any
-          device backup you have enabled).
+          Uninstall the app to remove all of its local data from your device.
+        </li>
+        <li>
+          If you created a Google Drive backup, delete it from your Google Account's Drive
+          app-data settings.
         </li>
       </ul>
       <p>Because we never receive your data, there is nothing for us to delete on our side.</p>

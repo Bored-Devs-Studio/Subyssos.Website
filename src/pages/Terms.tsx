@@ -32,8 +32,8 @@ export default function Terms() {
       <p>
         The subscription data you enter is created and owned by you. It is stored only in the
         app's private storage on your device and is never uploaded to us (see the{' '}
-        <Link to="/privacy">Privacy Policy</Link>). You are responsible for it, including any
-        device backups you enable through Android.
+        <Link to="/privacy">Privacy Policy</Link>). You are responsible for it, including backups
+        you create with the app's export or Google Drive backup features.
       </p>
 
       <h2>License</h2>
