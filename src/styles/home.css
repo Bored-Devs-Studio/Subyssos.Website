@@ -230,7 +230,10 @@
   justify-content: center;
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  padding-bottom: 8px;
+  /* Padding keeps the phone shadows inside the scrollport; the negative
+     margins preserve the original layout spacing. */
+  padding: 28px 16px 36px;
+  margin: -28px -16px -28px;
   scrollbar-width: thin;
   scrollbar-color: var(--outline) transparent;
 }
