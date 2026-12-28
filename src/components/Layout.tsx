@@ -110,7 +110,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="container">
           <div className="footer-grid">
             <div className="footer-brand">
-              <Logo size={18} />
+              <Logo size={22} />
               <p>
                 A local-first subscription manager for Android. No account, no
                 cloud, no ads — your data stays on your device.

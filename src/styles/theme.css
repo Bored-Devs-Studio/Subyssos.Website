@@ -272,7 +272,7 @@ h4 {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 11px;
   color: var(--fg);
 }
 
@@ -280,20 +280,6 @@ h4 {
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.02em;
-}
-
-.depth-bars {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-}
-
-.depth-bars i {
-  display: block;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--accent);
 }
 
 .site-nav {
