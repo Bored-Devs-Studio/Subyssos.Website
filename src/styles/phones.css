@@ -1,8 +1,9 @@
 /* ============================================================
-   Phone mockups - stylized in-app previews used on the landing
-   page. Marketing visuals: fixed size, decorative interactions
-   only. Sized so the page can scale them via .phone-scale
-   wrappers (see home.css).
+   Phone mockups - interactive in-app previews used on the landing
+   page. Marketing visuals: fixed size, all visible controls are
+   wired up (screen nav, filters, search, calendar, settings).
+   Sized so the page can scale them via .phone-scale wrappers
+   (see home.css).
    ============================================================ */
 
 /* ---------- frame ---------- */
@@ -99,11 +100,17 @@
   padding: 0;
   font: inherit;
   color: var(--muted);
-  cursor: default;
+  cursor: pointer;
+  transition: color 0.15s;
 }
 
 .nav-item:hover {
   color: var(--fg);
+}
+
+.phone button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .nav-pill {
@@ -221,11 +228,6 @@
   padding: 14px 16px;
   background: var(--surface-high);
   border-radius: 20px;
-  transition: background-color 0.15s;
-}
-
-.mock-row:hover {
-  background: var(--surface-hover);
 }
 
 .row-body {
@@ -357,6 +359,11 @@
   color: var(--warn);
 }
 
+.pill.muted {
+  background: var(--surface-highest);
+  color: var(--muted);
+}
+
 /* chips */
 
 .chip {
@@ -370,6 +377,7 @@
   padding: 6px 12px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
   transition: color 0.15s, background-color 0.15s;
 }
 
@@ -620,13 +628,39 @@
   background: var(--surface-hover);
 }
 
-.search-text {
+.search-pill:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.search-input {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--fg);
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search-input:focus-visible {
+  outline: none;
+}
+
+.empty-state {
+  margin-top: 20px;
+  padding: 24px 12px;
+  border-radius: 16px;
+  background: var(--surface-high);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
 }
 
 .group-label {
@@ -673,6 +707,7 @@
 
 .cal-cell {
   aspect-ratio: 1 / 1.32;
+  border: 0;
   border-radius: 12px;
   padding: 5px 4px 4px;
   display: flex;
@@ -680,6 +715,44 @@
   align-items: center;
   gap: 2px;
   min-width: 0;
+  width: 100%;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.cal-cell.blank {
+  cursor: default;
+}
+
+.cal-cell:not(.blank):not(.today):not(.has-charge):hover {
+  background: var(--surface-high);
+}
+
+.cal-cell.has-charge:hover {
+  background: var(--surface-hover);
+}
+
+.cal-cell.today:hover {
+  background: var(--accent);
+}
+
+.phone .cal-cell:focus-visible {
+  outline-offset: -2px;
+}
+
+.cal-cell.today:focus-visible {
+  outline-color: var(--accent-fg);
+}
+
+.cal-cell.selected {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cal-cell.today.selected {
+  box-shadow: inset 0 0 0 2px var(--accent-fg);
 }
 
 .cal-day {
@@ -755,6 +828,177 @@
   background: var(--surface-highest);
 }
 
-.day-card .mock-row:hover {
+.day-empty {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Create mockup ---------- */
+
+.form-label {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.service-option {
+  border: 0;
+  border-radius: 16px;
+  padding: 10px 4px;
+  background: var(--surface-high);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.service-option:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.service-option.selected {
+  background: var(--accent-dim);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.service-option-name {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.create-card {
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.create-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.create-cycle {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.create-cycle .form-label {
+  margin-top: 0;
+}
+
+.create-cycle .chip-row {
+  margin-top: 8px;
+}
+
+.phone-action {
+  margin-top: 16px;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.phone-action:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Settings mockup ---------- */
+
+.settings-card {
+  margin-top: 16px;
+  padding: 4px 16px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.setting-row + .setting-row {
+  border-top: 1px solid var(--border);
+}
+
+.setting-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setting-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.setting-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.switch {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
   background: var(--surface-highest);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.18s ease, background-color 0.15s;
+}
+
+.switch.on {
+  background: var(--accent);
+}
+
+.switch.on .switch-thumb {
+  transform: translateX(18px);
+  background: var(--accent-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone * {
+    transition: none !important;
+  }
 }

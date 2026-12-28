@@ -205,7 +205,7 @@ export default function Home() {
           </div>
           <div className="hero-visual">
             <div className="phone-scale hero-phone">
-              <HomeMockup />
+              <HomeMockup label="Hero app preview" />
             </div>
             <div className="float-chip float-chip-a">
               <span className="tile sm">
@@ -282,19 +282,19 @@ export default function Home() {
           <div className="phone-row">
             <figure className="phone-shot">
               <div className="phone-scale">
-                <HomeMockup />
+                <HomeMockup label="Home screen preview" />
               </div>
               <figcaption>Totals, renewals and spend depth at a glance</figcaption>
             </figure>
             <figure className="phone-shot">
               <div className="phone-scale">
-                <SubscriptionsMockup />
+                <SubscriptionsMockup label="Subscriptions screen preview" />
               </div>
               <figcaption>Search, filter and group every plan</figcaption>
             </figure>
             <figure className="phone-shot">
               <div className="phone-scale">
-                <CalendarMockup />
+                <CalendarMockup label="Calendar screen preview" />
               </div>
               <figcaption>See every charge, day by day</figcaption>
             </figure>
