@@ -1,0 +1,45 @@
+name: Build site into docs/
+
+# GitHub Pages on this repo is configured as "deploy from branch" (main /docs),
+# so this workflow builds the Vite bundle into docs/ and commits it back to
+# main. Pushing to main therefore publishes the site.
+# (Alternative: switch Settings -> Pages to "GitHub Actions" and change
+#  vite.config.ts outDir back to 'dist' with a pages-artifact deploy.)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-docs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Commit docs/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "docs/ unchanged"
+          else
+            git commit -m "build: update docs/ [skip ci]"
+            git push
+          fi

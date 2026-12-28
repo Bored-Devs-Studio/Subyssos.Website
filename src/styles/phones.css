@@ -1,0 +1,760 @@
+/* ============================================================
+   Phone mockups — stylized in-app previews used on the landing
+   page. Marketing visuals: fixed size, decorative interactions
+   only. Sized so the page can scale them via .phone-scale
+   wrappers (see home.css).
+   ============================================================ */
+
+/* ---------- frame ---------- */
+
+.phone {
+  width: 380px;
+  flex: 0 0 auto;
+  background: var(--bezel);
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.phone-screen {
+  height: 780px;
+  background: var(--bg);
+  border-radius: 34px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* status bar */
+
+.phone-status {
+  position: relative;
+  flex: 0 0 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 20px 0 26px;
+}
+
+.phone-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* camera punch — a hole, not a palette color */
+.phone-camera {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.phone-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fg);
+}
+
+/* scrollable-looking content area (scrolls, but shows no bar) */
+
+.phone-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 16px 24px;
+  background: var(--bg);
+  scrollbar-width: none;
+}
+
+.phone-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* bottom navigation */
+
+.phone-nav {
+  flex: 0 0 auto;
+  height: 68px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 6px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  cursor: default;
+}
+
+.nav-item:hover {
+  color: var(--fg);
+}
+
+.nav-pill {
+  width: 56px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.nav-item.active,
+.nav-item.active:hover {
+  color: var(--accent);
+}
+
+.nav-item.active .nav-label {
+  font-weight: 600;
+}
+
+.nav-item.active .nav-pill {
+  background: var(--surface-highest);
+}
+
+/* gesture bar */
+
+.phone-gesture {
+  flex: 0 0 auto;
+  height: 18px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-gesture::before {
+  content: '';
+  width: 108px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--muted);
+  opacity: 0.55;
+}
+
+/* ---------- shared in-phone pieces ---------- */
+
+/* screen title rows (Subscriptions / Calendar) */
+
+.screen-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.screen-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.screen-head-meta {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* section headers inside a phone */
+
+.mock-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 2px 10px;
+}
+
+.mock-section-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+
+.mock-section-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* cards & rows */
+
+.mock-card {
+  background: var(--surface-high);
+  border-radius: 20px;
+}
+
+.mock-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mock-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface-high);
+  border-radius: 20px;
+  transition: background-color 0.15s;
+}
+
+.mock-row:hover {
+  background: var(--surface-hover);
+}
+
+.row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-end {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.row-amount {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.row-cycle {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* logo tiles — near-white circular plates */
+
+.tile {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--logo-bg);
+  border: 1px solid color-mix(in oklab, var(--outline) 50%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 9px;
+}
+
+.tile.lg {
+  width: 52px;
+  height: 52px;
+}
+
+.tile.lg img {
+  padding: 10px;
+}
+
+.tile.sm {
+  width: 32px;
+  height: 32px;
+}
+
+.tile.sm img {
+  padding: 6px;
+}
+
+.tile.xs {
+  width: 14px;
+  height: 14px;
+}
+
+.tile.xs img {
+  padding: 2px;
+}
+
+/* status pills — translucent tint + matching text + dot */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill.ok {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.pill.warn {
+  background: var(--warn-dim);
+  color: var(--warn);
+}
+
+/* chips */
+
+.chip {
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface-high);
+  border-radius: 999px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.chip:hover {
+  color: var(--fg);
+}
+
+.chip.active,
+.chip.active:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* compact chips inside a section header */
+.section-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.section-chips .chip {
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+/* ---------- Home mockup ---------- */
+
+.total-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--accent-dim), transparent 62%),
+    var(--surface-high);
+}
+
+.total-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.total-main {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.total-amount {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.total-per {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.total-foot {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.total-foot b {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* spend-depth bar chart */
+
+.chart-card {
+  padding: 16px 14px 14px;
+}
+
+.chart-cols {
+  display: flex;
+  gap: 8px;
+}
+
+.chart-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-value {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chart-track {
+  width: 100%;
+  height: 124px;
+  border-radius: 6px;
+  background: var(--surface-highest);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.chart-bar {
+  width: 100%;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--cat-2);
+}
+
+.chart-month {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chart-col.current .chart-value,
+.chart-col.current .chart-month {
+  color: var(--accent);
+}
+
+.chart-col.current .chart-value {
+  font-weight: 700;
+}
+
+.chart-col.current .chart-bar {
+  background: var(--accent);
+}
+
+/* category donut */
+
+.donut-card {
+  padding: 20px 16px 18px;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto;
+}
+
+.donut-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.donut-amount {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--fg);
+}
+
+.donut-caption {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.donut-legend {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-name {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.legend-end {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.legend-amount {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.legend-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* ---------- Subscriptions mockup ---------- */
+
+.search-pill {
+  margin-top: 14px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--surface-high);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  color: var(--muted);
+  transition: background-color 0.15s;
+}
+
+.search-pill:hover {
+  background: var(--surface-hover);
+}
+
+.search-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 2px 8px;
+}
+
+.group-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.group-sum {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Calendar mockup ---------- */
+
+.cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.cal-dow span {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.cal-cell {
+  aspect-ratio: 1 / 1.32;
+  border-radius: 12px;
+  padding: 5px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cal-day {
+  font-size: 12.5px;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+.cal-cell.has-charge {
+  background: var(--surface-high);
+}
+
+.cal-cell.has-charge .cal-day {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.cal-amount {
+  font-size: 11px;
+  line-height: 1.15;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.cal-cell.today {
+  background: var(--accent);
+}
+
+.cal-cell.today .cal-day {
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.cal-today-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-fg);
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+/* selected-day card */
+
+.day-card {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--surface-high);
+  border-radius: 20px;
+}
+
+.day-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.day-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.day-card-amount {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.day-card .mock-row {
+  margin-top: 12px;
+  background: var(--surface-highest);
+}
+
+.day-card .mock-row:hover {
+  background: var(--surface-highest);
+}
