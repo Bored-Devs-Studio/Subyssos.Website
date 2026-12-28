@@ -1,0 +1,29 @@
+name: Smoke test (temporary)
+
+on: workflow_dispatch
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live URLs
+        run: |
+          set -e
+          check() {
+            code=$(curl -s -o /tmp/body -w "%{http_code}" -L --max-time 20 "$1")
+            title=$(grep -o '<title>[^<]*</title>' /tmp/body | head -1)
+            echo "$1 -> $code $title"
+            test "$code" = "200"
+          }
+          check https://subyssos.com/
+          check https://subyssos.com/privacy
+          check https://subyssos.com/terms
+          check https://subyssos.com/support
+          check https://www.subyssos.com/
+          echo "--- redirects:"
+          curl -s -o /dev/null -w "http://subyssos.com/ -> %{http_code} %{redirect_url}\n" --max-time 20 http://subyssos.com/
+          curl -s -o /dev/null -w "/policy/ -> %{http_code} %{redirect_url}\n" --max-time 20 https://subyssos.com/policy/
+          curl -s -o /dev/null -w "home title check...\n"
+          curl -s --max-time 20 https://subyssos.com/ | grep -q "Never forget" && echo "LANDING_OK"
+          curl -s --max-time 20 https://subyssos.com/privacy | grep -q "Information we collect" && echo "PRIVACY_OK"
+          curl -s --max-time 20 https://subyssos.com/assets/index-BF18kjWU.css | grep -q -- "--accent" && echo "ASSETS_OK"
