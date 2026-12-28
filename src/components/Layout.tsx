@@ -114,7 +114,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Logo size={22} />
               <p>
                 A local-first subscription manager for Android. No account, no
-                cloud, no ads. Your data stays on your device.
+                cloud, no ads. Your data stays on your device until you back it
+                up.
               </p>
             </div>
             <div>

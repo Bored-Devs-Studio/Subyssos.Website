@@ -171,8 +171,18 @@ export default function Support() {
         <details className="faq-item">
           <summary>Where is my data stored?</summary>
           <p>
-            Only on your device, in the app's private storage. Nothing is uploaded. See the{' '}
-            <Link to="/privacy">Privacy Policy</Link>.
+            On your device, in the app's private storage. Nothing is uploaded unless you create a
+            backup yourself, and that backup goes to a hidden folder of your own Google Drive. See
+            the <Link to="/privacy">Privacy Policy</Link>.
+          </p>
+        </details>
+
+        <details className="faq-item">
+          <summary>Can I move my data to a new phone?</summary>
+          <p>
+            Yes, three ways: back up to your Google Drive and restore on the new device, export a
+            backup file and import it, or transfer your apps and data directly during Android's
+            device setup.
           </p>
         </details>
 
@@ -194,7 +204,8 @@ export default function Support() {
           <summary>How do I delete my data?</summary>
           <p>
             Delete subscriptions in the app, clear the app's data from Android settings, or
-            uninstall. Nothing is kept anywhere else.
+            uninstall. If you made a Google Drive backup, delete it from your Google Account's
+            Drive app-data settings.
           </p>
         </details>
       </section>

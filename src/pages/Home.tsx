@@ -113,7 +113,17 @@ const FEATURES = [
         <path d="m9.2 11.6 2.1 2.1 3.9-4.3" />
       </>,
     ),
-    body: "No account, no cloud, no ads, no analytics. Your data lives in the app's private storage on your device, and nowhere else.",
+    body: "No account, no ads, no analytics. Your data lives in the app's private storage on your device, and it leaves only when you back it up yourself.",
+  },
+  {
+    title: 'Your data, portable',
+    icon: featureIcon(
+      <>
+        <path d="M4 7.5c0-1.1 3.6-2.5 8-2.5s8 1.4 8 2.5v9c0 1.1-3.6 2.5-8 2.5s-8-1.4-8-2.5z" />
+        <path d="M4 7.5c0 1.1 3.6 2.5 8 2.5s8-1.4 8-2.5M4 12c0 1.1 3.6 2.5 8 2.5s8-1.4 8-2.5" />
+      </>,
+    ),
+    body: 'Back up to a hidden folder in your own Google Drive, or export a single file you control. Restore on any device. Always your choice, never automatic.',
   },
 ]
 
@@ -142,7 +152,7 @@ const FAQ = [
   },
   {
     q: 'Does it work offline?',
-    a: 'Yes, completely. Even the exchange rates are stored locally. The only optional network feature is the rates refresh in Settings.',
+    a: 'Yes, completely. Even the exchange rates are stored locally. The optional network features are the rates refresh and the Google Drive backup in Settings, and both run only when you tap the button.',
   },
   {
     q: 'Which currencies are supported?',
@@ -154,11 +164,11 @@ const FAQ = [
   },
   {
     q: 'Is my data uploaded anywhere?',
-    a: "No. Your data stays in the app's private storage on your device. The optional rates lookup sends only a currency code, with no identifiers and no analytics.",
+    a: "Not unless you ask it to. Your data stays in the app's private storage on your device. The optional rates lookup sends only a currency code, and the optional Google Drive backup puts the backup file in a hidden folder of your own Drive. No analytics, no tracking, and nothing ever reaches us.",
   },
   {
     q: 'How do I delete my data?',
-    a: "Delete subscriptions in the app, clear the app's data from Android settings, or simply uninstall. Nothing exists anywhere else.",
+    a: "Delete subscriptions in the app, clear the app's data from Android settings, or simply uninstall. If you made a Google Drive backup, delete it from your Google Account's Drive app-data settings.",
   },
 ]
 
@@ -330,12 +340,13 @@ export default function Home() {
                 <path d="M12 3.25 19.5 6v5.3c0 4.7-3.1 8-7.5 9.8-4.4-1.8-7.5-5.1-7.5-9.8V6l7.5-2.75z" />
                 <path d="m9.2 11.6 2.1 2.1 3.9-4.3" />
               </svg>
-              <h2>Your data never leaves your phone.</h2>
+              <h2>Your data leaves your phone only when you ask.</h2>
             </div>
             <p>
               Subyssos collects nothing and shares nothing. There are no accounts, no analytics
-              and no ads. The only network request the app can make is an optional exchange-rate
-              refresh that you trigger yourself, and it carries only a currency code.
+              and no ads. The app makes network requests only when you trigger them: the optional
+              exchange-rate refresh carries a currency code, and the optional Google Drive backup
+              puts the backup file in a hidden folder of your own Drive.
             </p>
             <Link className="btn outline" to="/privacy">
               Read the privacy policy
