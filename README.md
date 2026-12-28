@@ -35,13 +35,17 @@ The build is portable (relative asset paths + SPA fallbacks for every host):
   (`bored-devs-studio.github.io/Subyssos.Website/…`) keeps working during
   migration because the router detects the sub-path prefix automatically.
 
-  Then point the domain bought at Nominalia at GitHub Pages:
+  **Custom domain (`subyssos.com`, bought at Nominalia).** Configure DNS
+  *first*, because adding the custom domain makes GitHub Pages redirect the
+  `bored-devs-studio.github.io/Subyssos.Website/` URLs to it:
   - `subyssos.com` A records → `185.199.108.153`, `185.199.109.153`,
     `185.199.110.153`, `185.199.111.153`
   - `www.subyssos.com` CNAME → `bored-devs-studio.github.io`
-  - In **Settings → Pages → Custom domain** enter `subyssos.com` (the
-    `public/CNAME` file also carries it) and enforce HTTPS once the
-    certificate is issued.
+  - Then in **Settings → Pages → Custom domain** enter `subyssos.com` and
+    enforce HTTPS once the certificate is issued. Add `subyssos.com` to
+    `public/CNAME` (and commit) to pin it in the repo afterwards. Do **not**
+    add the `CNAME` file before DNS is pointed at GitHub — it auto-attaches the
+    domain and breaks the legacy `github.io` URLs meanwhile.
 
 - **Nominalia (or any Apache shared hosting).** Run `npm run build` and upload
   the **contents of `docs/`** (including `.htaccess`) via FTP/file manager to
