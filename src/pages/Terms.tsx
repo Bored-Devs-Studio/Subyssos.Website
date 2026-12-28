@@ -1,4 +1,4 @@
-// Template terms — review with legal counsel before relying on them.
+// Template terms - review with legal counsel before relying on them.
 import { Link } from 'react-router-dom'
 import Legal from '../components/Legal'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -7,7 +7,7 @@ import '../styles/legal.css'
 
 export default function Terms() {
   usePageMeta(
-    'Terms of Service — Subyssos',
+    'Terms of Service · Subyssos',
     'Terms of service for the Subyssos app and subyssos.com.',
   )
 
@@ -23,7 +23,7 @@ export default function Terms() {
       <h2>The app</h2>
       <p>
         Subyssos is a local-first subscription manager: it stores the subscriptions you enter on
-        your device and computes totals and reminders locally. It is a tracking tool only — it
+        your device and computes totals and reminders locally. It is a tracking tool only: it
         does not process payments and does not connect to your bank or any provider on your
         behalf.
       </p>

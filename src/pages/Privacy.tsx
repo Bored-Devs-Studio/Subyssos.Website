@@ -5,12 +5,12 @@ import '../styles/legal.css'
 
 /**
  * Ported verbatim from the previous static policy page (policy/index.html
- * in git history) — the wording matches the app's Play data-safety
+ * in git history) - the wording matches the app's Play data-safety
  * declarations, so it must not be rewritten.
  */
 export default function Privacy() {
   usePageMeta(
-    'Privacy Policy — Subyssos',
+    'Privacy Policy · Subyssos',
     'Subyssos privacy policy: a local-first subscription manager that collects no personal data.',
   )
 
@@ -35,7 +35,7 @@ export default function Privacy() {
       <h2>Information we collect</h2>
       <p>
         None. Subyssos has no user accounts, no sign-in, no analytics, and no backend of ours. The
-        app can use the network for one optional feature only — refreshing exchange rates — and
+        app can use the network for one optional feature only (refreshing exchange rates), and
         that request carries no personal information about you (see below).
       </p>
 
@@ -43,11 +43,11 @@ export default function Privacy() {
       <p>To do its job, the app stores the following locally on your device only:</p>
       <ul>
         <li>
-          The subscriptions you add — name, plan, amount, currency, billing period, dates,
+          The subscriptions you add: name, plan, amount, currency, billing period, dates,
           category, notes, and any alert or reminder settings.
         </li>
         <li>
-          Your app preferences — for example reminder lead time, budget, display options, and the
+          Your app preferences, for example reminder lead time, budget, display options, and the
           exchange rates you enter or fetch.
         </li>
       </ul>
@@ -62,8 +62,8 @@ export default function Privacy() {
         from the rates it has stored. The one feature that uses the network is the{' '}
         <strong>Update rates now</strong> button in Settings, which you choose to press. It
         requests the latest public reference rates from{' '}
-        <a href="https://www.exchangerate-api.com/">open.er-api.com</a> — a keyless exchange-rate
-        service — sending only the currency code you selected as your display currency (for
+        <a href="https://www.exchangerate-api.com/">open.er-api.com</a>, a keyless exchange-rate
+        service, sending only the currency code you selected as your display currency (for
         example <span className="mono">EUR</span>).
       </p>
       <p>
@@ -84,7 +84,7 @@ export default function Privacy() {
       <p>
         If you have Android's device backup enabled (a feature of your Google account and device
         settings), Android may include the app's local data in your device backup. That backup is
-        handled by the operating system and your Google account under Google's terms — we have no
+        handled by the operating system and your Google account under Google's terms; we have no
         access to it and never receive a copy. You can disable backups in your device settings.
       </p>
 

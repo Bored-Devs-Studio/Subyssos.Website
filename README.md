@@ -1,4 +1,4 @@
-# Subyssos website — subyssos.com
+# Subyssos website - subyssos.com
 
 Marketing site for [Subyssos](https://play.google.com/store/apps/details?id=com.subyssos),
 the local-first Android subscription manager. React 19 + Vite + TypeScript;
@@ -33,7 +33,7 @@ return HTTP 200 without rewrite rules.
   configured as *deploy from branch* (`main` / `docs`), so the build outputs
   into **`docs/`** (see `vite.config.ts`). A workflow
   (`.github/workflows/deploy.yml`) builds and commits `docs/` on every push to
-  `main` — pushing to main publishes the site. `public/CNAME` pins the custom
+  `main` - pushing to main publishes the site. `public/CNAME` pins the custom
   domain, and `public/policy/index.html` keeps the old Google Play policy URL
   redirecting to `/privacy`.
 
@@ -41,7 +41,7 @@ return HTTP 200 without rewrite rules.
   GitHub Pages (`185.199.108.153`, `.109`, `.110`, `.111.153`) and
   `www.subyssos.com` is a `CNAME` to `bored-devs-studio.github.io`. If the
   custom domain is ever re-attached, set up DNS **before** adding `CNAME` /
-  the custom domain in Settings → Pages — GitHub redirects the old
+  the custom domain in Settings → Pages - GitHub redirects the old
   `github.io/Subyssos.Website/` URLs to `subyssos.com` as soon as it is
   attached.
 
@@ -72,7 +72,7 @@ public/                  favicon, og-image, robots, sitemap, CNAME, SPA fallback
 Design tokens mirror the Compose design system in the Android app
 (`Subyssos.Android` → `:core:ui` `theme/Color.kt`): dark "abyss" scheme by
 default with a light alternative, one green accent, Inter, tabular numerals.
-**The app's code stays the source of truth** — when the app theme changes,
+**The app's code stays the source of truth** - when the app theme changes,
 update `theme.css` to match.
 
 Service logos in `src/assets/logos/` come from the app's bundled branding

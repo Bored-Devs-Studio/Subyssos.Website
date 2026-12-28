@@ -1,4 +1,4 @@
-/** Shared site constants — single place to update links and dates. */
+/** Shared site constants - single place to update links and dates. */
 export const SITE_NAME = 'Subyssos'
 export const SITE_URL = 'https://subyssos.com'
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.subyssos'

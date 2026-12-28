@@ -66,7 +66,7 @@ const FEATURES = [
         <rect x="12.8" y="12.8" width="7.2" height="7.2" rx="2" />
       </>,
     ),
-    body: 'A catalog of 270+ global and Greek services with their logos and categories — plus custom names, plans, cycles, currencies and notes for anything else.',
+    body: 'A catalog of 270+ global and Greek services with their logos and categories, plus custom names, plans, cycles, currencies and notes for anything else.',
   },
   {
     title: 'Reminders before charges',
@@ -76,7 +76,7 @@ const FEATURES = [
         <path d="M9.8 20.2a2.4 2.4 0 0 0 4.4 0" />
       </>,
     ),
-    body: "A heads-up before every renewal, with a global default lead time and per-subscription overrides. No push servers — everything is scheduled locally.",
+    body: "A heads-up before every renewal, with a global default lead time and per-subscription overrides. No push servers: everything is scheduled locally.",
   },
   {
     title: 'True multi-currency',
@@ -92,7 +92,7 @@ const FEATURES = [
   {
     title: 'Know where the money goes',
     icon: featureIcon(<path d="M4.5 20v-7M9.5 20V6.5M14.5 20v-10M19.5 20V8.5" />),
-    body: 'Average monthly spend, a spend-depth chart, category breakdown, month-over-month change and the all-time paid figure — projected from your real charge history.',
+    body: 'Average monthly spend, a spend-depth chart, category breakdown, month-over-month change and the all-time paid figure, all projected from your real charge history.',
   },
   {
     title: 'A journal, not a snapshot',
@@ -113,7 +113,7 @@ const FEATURES = [
         <path d="m9.2 11.6 2.1 2.1 3.9-4.3" />
       </>,
     ),
-    body: "No account, no cloud, no ads, no analytics. Your data lives in the app's private storage on your device — and nowhere else.",
+    body: "No account, no cloud, no ads, no analytics. Your data lives in the app's private storage on your device, and nowhere else.",
   },
 ]
 
@@ -126,7 +126,7 @@ const STEPS = [
   {
     index: '02',
     title: 'Get reminded',
-    body: 'Choose when you want the heads-up — globally or per subscription — and see every renewal on the calendar.',
+    body: 'Choose when you want the heads-up, globally or per subscription, and see every renewal on the calendar.',
   },
   {
     index: '03',
@@ -142,7 +142,7 @@ const FAQ = [
   },
   {
     q: 'Does it work offline?',
-    a: 'Yes, completely — even the exchange rates are stored locally. The only optional network feature is the rates refresh in Settings.',
+    a: 'Yes, completely. Even the exchange rates are stored locally. The only optional network feature is the rates refresh in Settings.',
   },
   {
     q: 'Which currencies are supported?',
@@ -154,30 +154,30 @@ const FAQ = [
   },
   {
     q: 'Is my data uploaded anywhere?',
-    a: "No. Your data stays in the app's private storage on your device. The optional rates lookup sends only a currency code — no identifiers, no analytics.",
+    a: "No. Your data stays in the app's private storage on your device. The optional rates lookup sends only a currency code, with no identifiers and no analytics.",
   },
   {
     q: 'How do I delete my data?',
-    a: "Delete subscriptions in the app, clear the app's data from Android settings, or simply uninstall — nothing exists anywhere else.",
+    a: "Delete subscriptions in the app, clear the app's data from Android settings, or simply uninstall. Nothing exists anywhere else.",
   },
 ]
 
 export default function Home() {
   usePageMeta(
-    'Subyssos — Never forget what you’re paying for',
-    'A local-first Android subscription manager: every subscription, when it renews and how much it costs — with a reminder before each charge. No account, no cloud, no ads.',
+    'Subyssos · Never forget what you’re paying for',
+    'A local-first Android subscription manager: every subscription, when it renews and how much it costs, with a reminder before each charge. No account, no cloud, no ads.',
   )
 
   return (
     <div className="home">
-      {/* 1 — hero */}
+      {/* 1 - hero */}
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">Local-first subscription manager for Android</p>
             <h1>Never forget what you’re paying for.</h1>
             <p className="hero-lede">
-              See every subscription, when it renews and how much it costs — with a reminder
+              See every subscription, when it renews and how much it costs, with a reminder
               before each charge. Your data stays on your device.
             </p>
             <div className="hero-cta">
@@ -216,14 +216,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2 — services strip */}
+      {/* 2 - services strip */}
       <section className="page-section" id="services">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">The catalog</p>
             <h2>270+ services, out of the box</h2>
             <p>
-              Pick Netflix, Spotify, your gym or your Greek TV provider — logos and categories
+              Pick Netflix, Spotify, your gym or your Greek TV provider, with logos and categories
               included. Anything missing? Add it under a custom name.
             </p>
           </div>
@@ -238,14 +238,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 — features */}
+      {/* 3 - features */}
       <section className="page-section" id="features">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Features</p>
             <h2>Everything your subscriptions are hiding</h2>
             <p>
-              Subyssos keeps the whole picture — prices, cycles, history and reminders — in one
+              Subyssos keeps the whole picture (prices, cycles, history and reminders) in one
               calm, private place.
             </p>
           </div>
@@ -261,7 +261,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4 — screens showcase */}
+      {/* 4 - screens showcase */}
       <section className="page-section" id="screens">
         <div className="container">
           <div className="section-head">
@@ -292,7 +292,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5 — how it works */}
+      {/* 5 - how it works */}
       <section className="page-section" id="how-it-works">
         <div className="container">
           <div className="section-head">
@@ -311,7 +311,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6 — privacy callout */}
+      {/* 6 - privacy callout */}
       <section className="page-section">
         <div className="container">
           <div className="privacy-callout">
@@ -334,7 +334,7 @@ export default function Home() {
             </div>
             <p>
               Subyssos collects nothing and shares nothing. There are no accounts, no analytics
-              and no ads — the only network request the app can make is an optional exchange-rate
+              and no ads. The only network request the app can make is an optional exchange-rate
               refresh that you trigger yourself, and it carries only a currency code.
             </p>
             <Link className="btn outline" to="/privacy">
@@ -344,7 +344,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7 — FAQ */}
+      {/* 7 - FAQ */}
       <section className="page-section" id="faq">
         <div className="container">
           <div className="section-head">
@@ -362,12 +362,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8 — final CTA */}
+      {/* 8 - final CTA */}
       <section className="cta">
         <div className="container">
           <AppIcon size={76} />
           <h2>Stop paying for what you forgot.</h2>
-          <p>Subyssos is on Google Play — free to install, private by design.</p>
+          <p>Subyssos is on Google Play: free to install, private by design.</p>
           <div className="cta-actions">
             <PlayBadge />
           </div>

@@ -93,7 +93,7 @@ function ActionCard({ icon, title, text, href, label }: {
 
 export default function Support() {
   usePageMeta(
-    'Support — Subyssos',
+    'Support · Subyssos',
     'Get help with Subyssos: report a bug, request a feature, or read the FAQ.',
   )
 
@@ -122,7 +122,7 @@ export default function Support() {
         <p className="eyebrow">Support</p>
         <h1>How can we help?</h1>
         <p>
-          Subyssos is built by a small studio — every report and idea lands directly with the
+          Subyssos is built by a small studio, and every report or idea lands directly with the
           people who write the code.
         </p>
       </header>
@@ -132,7 +132,7 @@ export default function Support() {
           <ActionCard
             icon={<BugIcon />}
             title="Report a bug"
-            text="Found something broken? Tell us what happened — the app version and device help us reproduce it fast."
+            text="Found something broken? Tell us what happened; the app version and device help us reproduce it fast."
             href={bugHref}
             label="Email us a bug"
           />
@@ -146,7 +146,7 @@ export default function Support() {
           <ActionCard
             icon={<ChatIcon />}
             title="General question"
-            text="Anything about the app, your data, or this site — ask away."
+            text="Anything about the app, your data, or this site? Ask away."
             href={questionHref}
             label="Ask anything"
           />
@@ -164,14 +164,14 @@ export default function Support() {
           <p>
             Check that notifications are allowed for Subyssos in Android settings, and that the
             subscription's alerts are enabled (they're on by default). Also check your reminder
-            lead time — a renewal further away than the lead time won't remind yet.
+            lead time: a renewal further away than the lead time won't remind yet.
           </p>
         </details>
 
         <details className="faq-item">
           <summary>Where is my data stored?</summary>
           <p>
-            Only on your device, in the app's private storage. Nothing is uploaded — see the{' '}
+            Only on your device, in the app's private storage. Nothing is uploaded. See the{' '}
             <Link to="/privacy">Privacy Policy</Link>.
           </p>
         </details>
@@ -179,7 +179,7 @@ export default function Support() {
         <details className="faq-item">
           <summary>How do I change the display currency?</summary>
           <p>
-            <span className="mono">Settings → Exchange rates &amp; display currency</span> — every
+            <span className="mono">Settings → Exchange rates &amp; display currency</span>. Every
             subscription keeps its own currency; totals convert into your display currency using
             stored (and optionally refreshed) rates.
           </p>
@@ -187,7 +187,7 @@ export default function Support() {
 
         <details className="faq-item">
           <summary>Can I track a service that isn't in the catalog?</summary>
-          <p>Yes — pick 'Other' and enter a custom name; it gets a generated monogram tile.</p>
+          <p>Yes. Pick 'Other' and enter a custom name; it gets a generated monogram tile.</p>
         </details>
 
         <details className="faq-item">
@@ -202,7 +202,7 @@ export default function Support() {
       <div className="support-app">
         <div className="support-app-text">
           <h3>New here?</h3>
-          <p>Subyssos is free to install on Google Play — private by design.</p>
+          <p>Subyssos is free to install on Google Play. Private by design.</p>
         </div>
         <PlayBadge variant="pill" />
       </div>

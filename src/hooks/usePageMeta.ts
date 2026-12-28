@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 /**
  * Sets the document title and meta description for a page.
- * Pass a full title, e.g. usePageMeta('Privacy Policy — Subyssos', '...').
+ * Pass a full title, e.g. usePageMeta('Privacy Policy - Subyssos', '...').
  */
 export function usePageMeta(title: string, description?: string) {
   useEffect(() => {

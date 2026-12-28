@@ -1,5 +1,5 @@
 /* ============================================================
-   Phone mockups — stylized in-app previews used on the landing
+   Phone mockups - stylized in-app previews used on the landing
    page. Marketing visuals: fixed size, decorative interactions
    only. Sized so the page can scale them via .phone-scale
    wrappers (see home.css).
@@ -43,7 +43,7 @@
   color: var(--fg);
 }
 
-/* camera punch — a hole, not a palette color */
+/* camera punch - a hole, not a palette color */
 .phone-camera {
   position: absolute;
   left: 50%;
@@ -275,7 +275,7 @@
   color: var(--muted);
 }
 
-/* logo tiles — near-white circular plates */
+/* logo tiles - near-white circular plates */
 
 .tile {
   flex: 0 0 auto;
@@ -324,7 +324,7 @@
   padding: 2px;
 }
 
-/* status pills — translucent tint + matching text + dot */
+/* status pills - translucent tint + matching text + dot */
 
 .pill {
   display: inline-flex;

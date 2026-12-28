@@ -1,5 +1,5 @@
 /* ============================================================
-   Subyssos site theme — mirrors the Compose design system in
+   Subyssos site theme - mirrors the Compose design system in
    :core:ui (theme/Color.kt). Dark "abyss" is the default; a
    matching light scheme is offered via the header toggle.
    ============================================================ */
@@ -7,7 +7,7 @@
 :root {
   color-scheme: dark;
 
-  /* surfaces — charcoal-blue elevation ramp */
+  /* surfaces - charcoal-blue elevation ramp */
   --bg: #0d151c;
   --surface-lowest: #10171f;
   --surface-low: #131b23;

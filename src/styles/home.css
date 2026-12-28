@@ -1,5 +1,5 @@
 /* ============================================================
-   Landing page — hero, services strip, features, phone showcase,
+   Landing page - hero, services strip, features, phone showcase,
    steps, privacy callout, FAQ, CTA + responsive breakpoints.
    Phone internals live in phones.css.
    ============================================================ */
@@ -400,7 +400,7 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 1140px) {
-  /* three scaled phones no longer fit the row — let it scroll */
+  /* three scaled phones no longer fit the row - let it scroll */
   .phone-row {
     justify-content: flex-start;
   }

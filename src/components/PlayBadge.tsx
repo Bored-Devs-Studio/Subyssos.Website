@@ -14,8 +14,8 @@ function PlayGlyph() {
 
 /**
  * Link to the Play listing.
- * variant="badge" — the official-looking black store badge (hero + CTA).
- * variant="pill"  — a compact green pill button (header, footers).
+ * variant="badge" - the official-looking black store badge (hero + CTA).
+ * variant="pill"  - a compact green pill button (header, footers).
  */
 export default function PlayBadge({
   variant = 'badge',
