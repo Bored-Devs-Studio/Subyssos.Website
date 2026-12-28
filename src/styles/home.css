@@ -74,6 +74,12 @@
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   animation: float 6s ease-in-out infinite;
   pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* Keep the decorative chips clear of the app screen after navigation. */
+.hero-visual:has(.phone:not(.screen-home)) .float-chip {
+  opacity: 0;
 }
 
 .float-chip-b {

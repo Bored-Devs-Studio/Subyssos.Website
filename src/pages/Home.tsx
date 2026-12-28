@@ -282,19 +282,19 @@ export default function Home() {
           <div className="phone-row">
             <figure className="phone-shot">
               <div className="phone-scale">
-                <HomeMockup label="Home screen preview" />
+                <HomeMockup label="Home screen preview" interactive={false} />
               </div>
               <figcaption>Totals, renewals and spend depth at a glance</figcaption>
             </figure>
             <figure className="phone-shot">
               <div className="phone-scale">
-                <SubscriptionsMockup label="Subscriptions screen preview" />
+                <SubscriptionsMockup label="Subscriptions screen preview" interactive={false} />
               </div>
               <figcaption>Search, filter and group every plan</figcaption>
             </figure>
             <figure className="phone-shot">
               <div className="phone-scale">
-                <CalendarMockup label="Calendar screen preview" />
+                <CalendarMockup label="Calendar screen preview" interactive={false} />
               </div>
               <figcaption>See every charge, day by day</figcaption>
             </figure>

@@ -1,28 +1,37 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import netflix from '../assets/logos/netflix.webp'
 import spotify from '../assets/logos/spotify.webp'
 import youtubePremium from '../assets/logos/youtube_premium.webp'
+import disneyPlus from '../assets/logos/disney_plus.webp'
+import hboMax from '../assets/logos/hbo_max.webp'
+import appleTvPlus from '../assets/logos/apple_tv_plus.webp'
+import appleMusic from '../assets/logos/apple_music.webp'
+import googleOne from '../assets/logos/google_one.webp'
 import planetFitness from '../assets/logos/planet_fitness.webp'
 import strava from '../assets/logos/strava.webp'
 import headspace from '../assets/logos/headspace.webp'
+import chatgpt from '../assets/logos/chatgpt.webp'
 import '../styles/phones.css'
 
 /* ============================================================
-   Interactive in-app previews (marketing visuals). Each mockup
-   wraps a self-contained <Phone> app: the bottom nav switches
-   between five screens, and the visible controls work. Every
-   phone keeps its own state, so the hero and showcase previews
-   never interfere with one another.
+   In-app previews (marketing visuals). Each mockup wraps a
+   self-contained <Phone> app. Only the hero phone is interactive;
+   the showcase phones are inert and stay locked on their screen.
+   The Create flow mirrors CreateSubscriptionScreen.kt: a
+   full-screen route (no bottom nav) with its own top bar.
    ============================================================ */
 
 type NavKey = 'home' | 'subs' | 'create' | 'calendar' | 'settings'
 type PillTone = 'ok' | 'warn' | 'muted'
 type SubStatus = 'active' | 'cancelled'
-type Cycle = 'monthly' | 'yearly'
-type SubGroupName = 'Streaming' | 'Music' | 'Fitness' | 'Wellness'
+type Cycle = 'weekly' | 'monthly' | 'yearly'
 
 function euro(value: number) {
   return `€${value.toFixed(2)}`
+}
+
+function formatAmount(value: number, symbol = '€') {
+  return `${symbol}${value.toFixed(2)}`
 }
 
 function navIcon(children: ReactNode) {
@@ -96,6 +105,7 @@ const NAV_ITEMS: Array<{ key: NavKey; label: string; icon: ReactNode }> = [
 
 interface SubItem {
   id: string
+  serviceId: string
   logo: string
   logoAlt: string
   name: string
@@ -103,9 +113,10 @@ interface SubItem {
   pillTone?: PillTone
   sub: string
   amount: number
+  symbol?: string
   cycle: Cycle
   status: SubStatus
-  group: SubGroupName
+  group: string
   /** Monthly equivalent, used for group totals. */
   monthly: number
 }
@@ -113,6 +124,7 @@ interface SubItem {
 const DEFAULT_SUBS: SubItem[] = [
   {
     id: 'netflix',
+    serviceId: 'netflix',
     logo: netflix,
     logoAlt: 'Netflix logo',
     name: 'Netflix Standard',
@@ -126,6 +138,7 @@ const DEFAULT_SUBS: SubItem[] = [
   },
   {
     id: 'youtube',
+    serviceId: 'youtube',
     logo: youtubePremium,
     logoAlt: 'YouTube Premium logo',
     name: 'YouTube Premium',
@@ -139,6 +152,7 @@ const DEFAULT_SUBS: SubItem[] = [
   },
   {
     id: 'spotify',
+    serviceId: 'spotify',
     logo: spotify,
     logoAlt: 'Spotify logo',
     name: 'Spotify Premium',
@@ -152,6 +166,7 @@ const DEFAULT_SUBS: SubItem[] = [
   },
   {
     id: 'planet-fitness',
+    serviceId: 'planet-fitness',
     logo: planetFitness,
     logoAlt: 'Planet Fitness logo',
     name: 'Planet Fitness',
@@ -166,6 +181,7 @@ const DEFAULT_SUBS: SubItem[] = [
   },
   {
     id: 'strava',
+    serviceId: 'strava',
     logo: strava,
     logoAlt: 'Strava logo',
     name: 'Strava',
@@ -180,6 +196,7 @@ const DEFAULT_SUBS: SubItem[] = [
   },
   {
     id: 'headspace',
+    serviceId: 'headspace',
     logo: headspace,
     logoAlt: 'Headspace logo',
     name: 'Headspace',
@@ -193,105 +210,244 @@ const DEFAULT_SUBS: SubItem[] = [
   },
 ]
 
-const GROUP_ORDER: SubGroupName[] = ['Streaming', 'Music', 'Fitness', 'Wellness']
+const GROUP_ORDER = ['Streaming', 'Music', 'Fitness', 'Wellness']
 
 interface CatalogService {
   id: string
   label: string
-  name: string
   logo: string
   logoAlt: string
-  group: SubGroupName
-  monthly: number
-  yearly: number
+  category: string
+  defaultPlan: string
+  defaultPrice: number
 }
 
 const CATALOG: CatalogService[] = [
   {
+    id: 'disney-plus',
+    label: 'Disney+',
+    logo: disneyPlus,
+    logoAlt: 'Disney+ logo',
+    category: 'Streaming',
+    defaultPlan: 'Standard',
+    defaultPrice: 9.99,
+  },
+  {
     id: 'netflix',
     label: 'Netflix',
-    name: 'Netflix Standard',
     logo: netflix,
     logoAlt: 'Netflix logo',
-    group: 'Streaming',
-    monthly: 15.49,
-    yearly: 154.9,
+    category: 'Streaming',
+    defaultPlan: 'Standard',
+    defaultPrice: 15.49,
   },
   {
     id: 'spotify',
     label: 'Spotify',
-    name: 'Spotify Premium',
     logo: spotify,
     logoAlt: 'Spotify logo',
-    group: 'Music',
-    monthly: 11.99,
-    yearly: 119.9,
+    category: 'Music',
+    defaultPlan: 'Premium',
+    defaultPrice: 11.99,
   },
   {
     id: 'youtube',
-    label: 'YouTube',
-    name: 'YouTube Premium',
+    label: 'YouTube Premium',
     logo: youtubePremium,
     logoAlt: 'YouTube Premium logo',
-    group: 'Streaming',
-    monthly: 12.99,
-    yearly: 129.9,
+    category: 'Streaming',
+    defaultPlan: 'Premium',
+    defaultPrice: 12.99,
+  },
+  {
+    id: 'hbo-max',
+    label: 'HBO Max',
+    logo: hboMax,
+    logoAlt: 'HBO Max logo',
+    category: 'Streaming',
+    defaultPlan: 'Standard',
+    defaultPrice: 9.99,
+  },
+  {
+    id: 'apple-tv-plus',
+    label: 'Apple TV+',
+    logo: appleTvPlus,
+    logoAlt: 'Apple TV+ logo',
+    category: 'Streaming',
+    defaultPlan: 'Standard',
+    defaultPrice: 9.99,
+  },
+  {
+    id: 'apple-music',
+    label: 'Apple Music',
+    logo: appleMusic,
+    logoAlt: 'Apple Music logo',
+    category: 'Music',
+    defaultPlan: 'Individual',
+    defaultPrice: 10.99,
+  },
+  {
+    id: 'google-one',
+    label: 'Google One',
+    logo: googleOne,
+    logoAlt: 'Google One logo',
+    category: 'Cloud storage',
+    defaultPlan: 'Basic',
+    defaultPrice: 1.99,
+  },
+  {
+    id: 'chatgpt',
+    label: 'ChatGPT',
+    logo: chatgpt,
+    logoAlt: 'ChatGPT logo',
+    category: 'AI',
+    defaultPlan: 'Plus',
+    defaultPrice: 20,
   },
   {
     id: 'planet-fitness',
     label: 'Planet Fitness',
-    name: 'Planet Fitness',
     logo: planetFitness,
     logoAlt: 'Planet Fitness logo',
-    group: 'Fitness',
-    monthly: 24.99,
-    yearly: 249.9,
+    category: 'Fitness',
+    defaultPlan: 'Classic',
+    defaultPrice: 24.99,
   },
   {
     id: 'strava',
     label: 'Strava',
-    name: 'Strava',
     logo: strava,
     logoAlt: 'Strava logo',
-    group: 'Fitness',
-    monthly: 4.16,
-    yearly: 49.92,
+    category: 'Fitness',
+    defaultPlan: 'Subscription',
+    defaultPrice: 4.16,
   },
   {
     id: 'headspace',
     label: 'Headspace',
-    name: 'Headspace',
     logo: headspace,
     logoAlt: 'Headspace logo',
-    group: 'Wellness',
-    monthly: 5.99,
-    yearly: 59.9,
+    category: 'Health',
+    defaultPlan: 'Monthly',
+    defaultPrice: 5.99,
   },
+]
+
+const CURRENCIES: Array<{ code: string; symbol: string; name: string; rateToEur: number }> = [
+  { code: 'EUR', symbol: '€', name: 'Euro', rateToEur: 1 },
+  { code: 'USD', symbol: '$', name: 'US Dollar', rateToEur: 0.92 },
+  { code: 'GBP', symbol: '£', name: 'British Pound', rateToEur: 1.17 },
+  { code: 'JPY', symbol: '¥', name: 'Japanese Yen', rateToEur: 0.006 },
+  { code: 'CNY', symbol: 'CN¥', name: 'Chinese Yuan', rateToEur: 0.13 },
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee', rateToEur: 0.011 },
+  { code: 'RUB', symbol: '₽', name: 'Russian Ruble', rateToEur: 0.011 },
+  { code: 'KRW', symbol: '₩', name: 'South Korean Won', rateToEur: 0.0007 },
+  { code: 'TRY', symbol: '₺', name: 'Turkish Lira', rateToEur: 0.03 },
+  { code: 'BRL', symbol: 'R$', name: 'Brazilian Real', rateToEur: 0.18 },
+]
+
+const PAYMENT_METHODS = [
+  'Card',
+  'PayPal',
+  'Apple Pay',
+  'Google Pay',
+  'App store',
+  'Bank account',
+  'Carrier',
+  'Cash',
+  'Other',
+]
+
+const CATEGORIES = [
+  'Streaming',
+  'Pay TV',
+  'Fitness',
+  'Music',
+  'Gaming',
+  'AI',
+  'Software',
+  'Cloud storage',
+  'News',
+  'Reading',
+  'Education',
+  'Productivity',
+  'Shopping',
+  'Food',
+  'Travel',
+  'Utilities',
+  'Insurance',
+  'Health',
+  'Other',
+  'Security',
+  'Finance',
+  'Dating',
+  'Creator',
+  'Mobility',
+  'Hosting',
+  'Pets',
+  'Home',
+  'Social',
+  'Photo & video',
+  'Business',
+  'Sports',
+  'Developer',
 ]
 
 /* ---------- phone shell ---------- */
 
 /** Phone frame: bezel, status bar, five swappable screens, bottom nav, gesture bar. */
-function Phone({ initial = 'home', label = 'App preview' }: { initial?: NavKey; label?: string }) {
+function Phone({
+  initial = 'home',
+  label = 'App preview',
+  interactive = true,
+}: {
+  initial?: NavKey
+  label?: string
+  interactive?: boolean
+}) {
   const [screen, setScreen] = useState<NavKey>(initial)
   const [items, setItems] = useState<SubItem[]>(DEFAULT_SUBS)
   const [subsKey, setSubsKey] = useState(0)
+  const [createKey, setCreateKey] = useState(0)
+  const previousScreenRef = useRef<NavKey>(initial)
   const contentRef = useRef<HTMLDivElement>(null)
 
   const goTo = (key: NavKey) => {
+    if (key === 'create') {
+      if (screen !== 'create') previousScreenRef.current = screen
+      setCreateKey((value) => value + 1)
+    }
     setScreen(key)
     contentRef.current?.scrollTo({ top: 0 })
   }
 
+  const closeCreate = () => {
+    const previous = previousScreenRef.current
+    setScreen(previous === 'create' ? 'home' : previous)
+    contentRef.current?.scrollTo({ top: 0 })
+  }
+
   const addSubscription = (item: SubItem) => {
-    setItems((current) => [...current, item])
+    setItems((current) => {
+      const existing = current.find((entry) => entry.serviceId === item.serviceId)
+      if (existing) {
+        return current.map((entry) =>
+          entry.serviceId === item.serviceId ? { ...entry, ...item, id: entry.id } : entry,
+        )
+      }
+      return [...current, item]
+    })
     // Remount the list on a fresh filter so the new item is visible.
     setSubsKey((key) => key + 1)
     goTo('subs')
   }
 
   return (
-    <div className="phone">
+    <div
+      className={`phone screen-${screen}${interactive ? '' : ' phone-locked'}`}
+      aria-hidden={interactive ? undefined : true}
+      inert={interactive ? undefined : true}
+    >
       <div className="phone-screen">
         <div className="phone-status">
           <span className="phone-time tnum">9:41</span>
@@ -332,7 +488,10 @@ function Phone({ initial = 'home', label = 'App preview' }: { initial?: NavKey; 
             </svg>
           </span>
         </div>
-        <div className="phone-content" ref={contentRef}>
+        <div
+          className={`phone-content${screen === 'create' ? ' phone-content-full' : ''}`}
+          ref={contentRef}
+        >
           <div hidden={screen !== 'home'}>
             <HomeScreen />
           </div>
@@ -340,7 +499,12 @@ function Phone({ initial = 'home', label = 'App preview' }: { initial?: NavKey; 
             <SubscriptionsScreen key={subsKey} items={items} />
           </div>
           <div hidden={screen !== 'create'}>
-            <CreateScreen onAdd={addSubscription} />
+            <CreateScreen
+              key={createKey}
+              items={items}
+              onAdd={addSubscription}
+              onClose={closeCreate}
+            />
           </div>
           <div hidden={screen !== 'calendar'}>
             <CalendarScreen />
@@ -349,20 +513,22 @@ function Phone({ initial = 'home', label = 'App preview' }: { initial?: NavKey; 
             <SettingsScreen />
           </div>
         </div>
-        <nav className="phone-nav" aria-label={`${label} navigation`}>
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => goTo(item.key)}
-              aria-current={screen === item.key ? 'page' : undefined}
-              className={`nav-item${screen === item.key ? ' active' : ''}`}
-            >
-              <span className="nav-pill">{item.icon}</span>
-              <span className="nav-label">{item.label}</span>
-            </button>
-          ))}
-        </nav>
+        {screen !== 'create' ? (
+          <nav className="phone-nav" aria-label={`${label} navigation`}>
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => goTo(item.key)}
+                aria-current={screen === item.key ? 'page' : undefined}
+                className={`nav-item${screen === item.key ? ' active' : ''}`}
+              >
+                <span className="nav-pill">{item.icon}</span>
+                <span className="nav-label">{item.label}</span>
+              </button>
+            ))}
+          </nav>
+        ) : null}
         <div className="phone-gesture" aria-hidden="true" />
       </div>
     </div>
@@ -617,10 +783,15 @@ function SubscriptionsScreen({ items }: { items: SubItem[] }) {
       (!normalizedQuery || item.name.toLowerCase().includes(normalizedQuery)),
   )
 
-  const groups = GROUP_ORDER.map((name) => ({
-    name,
-    items: visible.filter((item) => item.group === name),
-  })).filter((group) => group.items.length > 0)
+  const extraGroups = Array.from(new Set(visible.map((item) => item.group))).filter(
+    (name) => !GROUP_ORDER.includes(name),
+  )
+  const groups = [...GROUP_ORDER, ...extraGroups]
+    .map((name) => ({
+      name,
+      items: visible.filter((item) => item.group === name),
+    }))
+    .filter((group) => group.items.length > 0)
 
   return (
     <>
@@ -703,7 +874,7 @@ function SubscriptionsScreen({ items }: { items: SubItem[] }) {
                     pill={item.pill}
                     pillTone={item.pillTone}
                     sub={item.sub}
-                    amount={euro(item.amount)}
+                    amount={formatAmount(item.amount, item.symbol)}
                     cycle={item.cycle}
                   />
                 ))}
@@ -718,100 +889,496 @@ function SubscriptionsScreen({ items }: { items: SubItem[] }) {
 
 /* ---------- Create ---------- */
 
-function CreateScreen({ onAdd }: { onAdd: (item: SubItem) => void }) {
-  const [serviceId, setServiceId] = useState(CATALOG[0].id)
+type CreateMenu = 'service' | 'currency' | 'cycle' | 'payment' | 'category' | null
+
+function ChevronIcon({ open = false }: { open?: boolean }) {
+  return (
+    <svg
+      className={`sub-field-icon${open ? ' open' : ''}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
+function CalendarIcon() {
+  return (
+    <svg
+      className="sub-field-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="5" width="17" height="16" rx="3" />
+      <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+    </svg>
+  )
+}
+
+function PickerField({
+  label,
+  value,
+  open,
+  onToggle,
+  onBlur,
+  hideLabel = false,
+  children,
+}: {
+  label: string
+  value: string
+  open: boolean
+  onToggle: () => void
+  onBlur: (event: FocusEvent<HTMLDivElement>) => void
+  hideLabel?: boolean
+  children?: ReactNode
+}) {
+  return (
+    <div
+      className="form-field create-picker"
+      onBlur={onBlur}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          event.preventDefault()
+          onToggle()
+        }
+      }}
+    >
+      <button
+        type="button"
+        className={`sub-field sub-field-select${hideLabel ? ' sub-field-no-label' : ''}`}
+        aria-label={hideLabel ? label : undefined}
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        {hideLabel ? null : <span className="sub-field-label">{label}</span>}
+        <span className="sub-field-row">
+          <span className="sub-field-value">{value}</span>
+          <ChevronIcon open={open} />
+        </span>
+      </button>
+      {open ? <div className="picker-menu">{children}</div> : null}
+    </div>
+  )
+}
+
+function MenuButton({
+  children,
+  onSelect,
+  selected = false,
+  disabled = false,
+  note,
+}: {
+  children: ReactNode
+  onSelect: () => void
+  selected?: boolean
+  disabled?: boolean
+  note?: string
+}) {
+  return (
+    <button
+      type="button"
+      className={`picker-item${selected ? ' selected' : ''}`}
+      disabled={disabled}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onSelect}
+    >
+      {children}
+      {note ? <span className="picker-item-note">{note}</span> : null}
+    </button>
+  )
+}
+
+function DateField({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="form-field">
+      <div className="sub-field sub-field-static">
+        <span className="sub-field-label">{label}</span>
+        <span className="sub-field-row">
+          <span className="sub-field-value">{value}</span>
+          <CalendarIcon />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function CreateScreen({
+  items,
+  onAdd,
+  onClose,
+}: {
+  items: SubItem[]
+  onAdd: (item: SubItem) => void
+  onClose: () => void
+}) {
+  const existingIds = new Set(items.map((item) => item.serviceId))
+  const initialService = CATALOG.find((service) => !existingIds.has(service.id)) ?? CATALOG[0]
+
+  const [serviceId, setServiceId] = useState(initialService.id)
+  const [serviceQuery, setServiceQuery] = useState(initialService.label)
+  const [openMenu, setOpenMenu] = useState<CreateMenu>(null)
+  const [plan, setPlan] = useState(initialService.defaultPlan)
+  const [price, setPrice] = useState(initialService.defaultPrice.toFixed(2))
+  const [priceError, setPriceError] = useState(false)
+  const [currency, setCurrency] = useState(CURRENCIES[0].code)
   const [cycle, setCycle] = useState<Cycle>('monthly')
-  const service = CATALOG.find((item) => item.id === serviceId) ?? CATALOG[0]
-  const price = cycle === 'monthly' ? service.monthly : service.yearly
+  const [startDate] = useState('Sep 17, 2026')
+  const [hasTrial, setHasTrial] = useState(false)
+  const [hasIntroPrice, setHasIntroPrice] = useState(false)
+  const [introPrice, setIntroPrice] = useState('')
+  const [payment, setPayment] = useState(PAYMENT_METHODS[0])
+  const [category, setCategory] = useState(initialService.category)
+
+  const selectedService = CATALOG.find((service) => service.id === serviceId) ?? CATALOG[0]
+  const selectedCurrency = CURRENCIES.find((entry) => entry.code === currency) ?? CURRENCIES[0]
+  const normalizedQuery = serviceQuery.trim().toLowerCase()
+  const filteredServices = normalizedQuery
+    ? CATALOG.filter((service) => service.label.toLowerCase().includes(normalizedQuery))
+    : CATALOG
+
+  const closeMenuIfOutside = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setOpenMenu(null)
+    }
+  }
+
+  const handleServiceBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setOpenMenu(null)
+      setServiceQuery(selectedService.label)
+    }
+  }
+
+  const toggleMenu = (menu: Exclude<CreateMenu, null>) => {
+    setOpenMenu((current) => (current === menu ? null : menu))
+  }
+
+  const selectService = (service: CatalogService) => {
+    setServiceId(service.id)
+    setServiceQuery(service.label)
+    setPlan(service.defaultPlan)
+    setPrice(service.defaultPrice.toFixed(2))
+    setPriceError(false)
+    setCategory(service.category)
+    setOpenMenu(null)
+  }
+
+  const openServicePicker = () => {
+    setOpenMenu('service')
+    if (serviceQuery === selectedService.label) setServiceQuery('')
+  }
 
   const submit = () => {
+    const trimmedPrice = price.trim().replace(',', '.')
+    const value = Number(trimmedPrice)
+    if (!/^\d+(\.\d{1,2})?$/.test(trimmedPrice) || !Number.isFinite(value) || value <= 0) {
+      setPriceError(true)
+      return
+    }
+    const service = selectedService
+    const valueInEur = value * selectedCurrency.rateToEur
+    const monthly =
+      cycle === 'weekly'
+        ? (valueInEur * 52) / 12
+        : cycle === 'yearly'
+          ? valueInEur / 12
+          : valueInEur
+    const name = plan.trim() ? `${service.label} ${plan.trim()}` : service.label
+    const dateLabel = startDate.split(',')[0]
     onAdd({
       id: `${service.id}-${Date.now()}`,
+      serviceId: service.id,
       logo: service.logo,
       logoAlt: service.logoAlt,
-      name: service.name,
+      name,
       pill: 'Active',
       pillTone: 'ok',
-      sub: `Renews Oct 5 · ${cycle}`,
-      amount: price,
+      sub: `Renews ${dateLabel} · ${cycle}`,
+      amount: value,
+      symbol: selectedCurrency.symbol,
       cycle,
       status: 'active',
-      group: service.group,
-      monthly: cycle === 'monthly' ? service.monthly : service.yearly / 12,
+      group: category,
+      monthly,
     })
-    setServiceId(CATALOG[0].id)
-    setCycle('monthly')
   }
 
   return (
-    <>
-      <div className="screen-head-row">
-        <h3 className="screen-title">Add subscription</h3>
-      </div>
-
-      <p className="form-label">Choose a service</p>
-      <div className="service-grid">
-        {CATALOG.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`service-option${item.id === serviceId ? ' selected' : ''}`}
-            aria-pressed={item.id === serviceId}
-            aria-label={item.label}
-            onClick={() => setServiceId(item.id)}
+    <div className="create-screen">
+      <header className="create-topbar">
+        <button type="button" className="create-close" aria-label="Close" onClick={onClose}>
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <span className="tile sm">
-              <img src={item.logo} alt="" />
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <h3 className="create-title">Create subscription</h3>
+      </header>
+
+      <div className="create-scroll">
+        <p className="create-subtitle">Track anything with a recurring charge.</p>
+
+        <div
+          className="form-field create-picker"
+          onBlur={handleServiceBlur}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              setOpenMenu(null)
+              setServiceQuery(selectedService.label)
+              if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+            }
+          }}
+        >
+          <label className="sub-field">
+            <span className="sub-field-label">Search for service</span>
+            <span className="sub-field-row">
+              <input
+                className="sub-field-input"
+                type="text"
+                value={serviceQuery}
+                placeholder="Search for service"
+                aria-label="Search for service"
+                onChange={(event) => {
+                  setServiceQuery(event.target.value)
+                  setOpenMenu('service')
+                }}
+                onFocus={openServicePicker}
+                onClick={openServicePicker}
+              />
+              <ChevronIcon open={openMenu === 'service'} />
             </span>
-            <span className="service-option-name">{item.label}</span>
-          </button>
-        ))}
-      </div>
+          </label>
+          {openMenu === 'service' ? (
+            <div className="picker-menu" role="group" aria-label="Services">
+              {serviceQuery.trim() === '' ? <p className="picker-group-label">Popular</p> : null}
+              {filteredServices.length === 0 ? (
+                <p className="picker-hint">No services match. Try another name.</p>
+              ) : (
+                filteredServices.map((service) => {
+                  const added = existingIds.has(service.id)
+                  return (
+                    <MenuButton
+                      key={service.id}
+                      selected={service.id === serviceId}
+                      disabled={added}
+                      note={added ? 'Added' : undefined}
+                      onSelect={() => selectService(service)}
+                    >
+                      <span className="tile sm">
+                        <img src={service.logo} alt="" />
+                      </span>
+                      <span className="picker-item-label">{service.label}</span>
+                    </MenuButton>
+                  )
+                })
+              )}
+              {serviceQuery.trim() === '' ? (
+                <p className="picker-hint">Type to search 250+ services</p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
 
-      <div className="mock-card create-card">
-        <div className="create-preview">
-          <span className="tile">
-            <img src={service.logo} alt={service.logoAlt} />
+        <div className="form-field">
+          <label className="sub-field">
+            <span className="sub-field-label">Plan (optional)</span>
+            <input
+              className="sub-field-input"
+              type="text"
+              value={plan}
+              placeholder="e.g. Standard"
+              aria-label="Plan (optional)"
+              onChange={(event) => setPlan(event.target.value)}
+            />
+          </label>
+        </div>
+
+        <div className="form-row">
+          <div className="form-field">
+            <label className={`sub-field${priceError ? ' has-error' : ''}`}>
+              <span className="sub-field-label">Price</span>
+              <input
+                className="sub-field-input"
+                type="text"
+                inputMode="decimal"
+                value={price}
+                placeholder="9.99"
+                aria-label="Price"
+                aria-invalid={priceError || undefined}
+                onChange={(event) => {
+                  setPrice(event.target.value)
+                  setPriceError(false)
+                }}
+              />
+            </label>
+            {priceError ? <p className="form-error">Enter a valid amount.</p> : null}
+          </div>
+          <PickerField
+            label="Currency"
+            value={`${selectedCurrency.symbol}  ${selectedCurrency.name}`}
+            open={openMenu === 'currency'}
+            onToggle={() => toggleMenu('currency')}
+            onBlur={closeMenuIfOutside}
+          >
+            {CURRENCIES.map((entry) => (
+              <MenuButton
+                key={entry.code}
+                selected={entry.code === currency}
+                onSelect={() => {
+                  setCurrency(entry.code)
+                  setOpenMenu(null)
+                }}
+              >
+                <span className="picker-symbol">{entry.symbol}</span>
+                <span className="picker-item-label">{entry.name}</span>
+              </MenuButton>
+            ))}
+          </PickerField>
+        </div>
+
+        <PickerField
+          label="Cycle"
+          value={cycle[0].toUpperCase() + cycle.slice(1)}
+          open={openMenu === 'cycle'}
+          onToggle={() => toggleMenu('cycle')}
+          onBlur={closeMenuIfOutside}
+        >
+          {(['weekly', 'monthly', 'yearly'] as Cycle[]).map((option) => (
+            <MenuButton
+              key={option}
+              selected={option === cycle}
+              onSelect={() => {
+                setCycle(option)
+                setOpenMenu(null)
+              }}
+            >
+              <span className="picker-item-label">
+                {option[0].toUpperCase() + option.slice(1)}
+              </span>
+            </MenuButton>
+          ))}
+        </PickerField>
+
+        <DateField label="Start date" value={startDate} />
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={hasTrial}
+          className="toggle-row"
+          onClick={() => setHasTrial((value) => !value)}
+        >
+          <span className="toggle-row-label">Free trial</span>
+          <span className={`switch${hasTrial ? ' on' : ''}`} aria-hidden="true">
+            <span className="switch-thumb" />
           </span>
-          <div className="row-body">
-            <p className="row-name">{service.name}</p>
-            <p className="row-sub tnum">
-              {cycle === 'monthly' ? 'Billed monthly' : 'Billed yearly'}
-            </p>
-          </div>
-          <div className="row-end tnum">
-            <p className="row-amount">{euro(price)}</p>
-            <p className="row-cycle">{cycle}</p>
-          </div>
-        </div>
+        </button>
+        {hasTrial ? <DateField label="Trial ends" value="Oct 17, 2026" /> : null}
 
-        <div className="create-cycle">
-          <span className="form-label">Billing cycle</span>
-          <div className="chip-row">
-            <button
-              type="button"
-              className={`chip${cycle === 'monthly' ? ' active' : ''}`}
-              aria-pressed={cycle === 'monthly'}
-              onClick={() => setCycle('monthly')}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={hasIntroPrice}
+          className="toggle-row"
+          onClick={() => setHasIntroPrice((value) => !value)}
+        >
+          <span className="toggle-row-label">Intro price</span>
+          <span className={`switch${hasIntroPrice ? ' on' : ''}`} aria-hidden="true">
+            <span className="switch-thumb" />
+          </span>
+        </button>
+        {hasIntroPrice ? (
+          <>
+            <div className="form-field">
+              <label className="sub-field">
+                <span className="sub-field-label">Intro price</span>
+                <input
+                  className="sub-field-input"
+                  type="text"
+                  inputMode="decimal"
+                  value={introPrice}
+                  placeholder="9.99"
+                  aria-label="Intro price"
+                  onChange={(event) => setIntroPrice(event.target.value)}
+                />
+              </label>
+            </div>
+            <DateField label="Full price from" value="Dec 17, 2026" />
+          </>
+        ) : null}
+
+        <PickerField
+          label="Payment method"
+          value={payment}
+          open={openMenu === 'payment'}
+          onToggle={() => toggleMenu('payment')}
+          onBlur={closeMenuIfOutside}
+        >
+          {PAYMENT_METHODS.map((method) => (
+            <MenuButton
+              key={method}
+              selected={method === payment}
+              onSelect={() => {
+                setPayment(method)
+                setOpenMenu(null)
+              }}
             >
-              Monthly
-            </button>
-            <button
-              type="button"
-              className={`chip${cycle === 'yearly' ? ' active' : ''}`}
-              aria-pressed={cycle === 'yearly'}
-              onClick={() => setCycle('yearly')}
+              <span className="picker-item-label">{method}</span>
+            </MenuButton>
+          ))}
+        </PickerField>
+
+        <PickerField
+          label="Choose a category"
+          value={category}
+          open={openMenu === 'category'}
+          onToggle={() => toggleMenu('category')}
+          onBlur={closeMenuIfOutside}
+        >
+          {CATEGORIES.map((option) => (
+            <MenuButton
+              key={option}
+              selected={option === category}
+              onSelect={() => {
+                setCategory(option)
+                setOpenMenu(null)
+              }}
             >
-              Yearly
-            </button>
-          </div>
+              <span className="picker-item-label">{option}</span>
+            </MenuButton>
+          ))}
+        </PickerField>
+
+        <div className="create-actions">
+          <button type="button" className="btn outline" onClick={onClose}>
+            Cancel
+          </button>
+          <button type="button" className="btn primary" onClick={submit}>
+            Track it
+          </button>
         </div>
       </div>
-
-      <button type="button" className="phone-action" onClick={submit}>
-        Add subscription
-      </button>
-    </>
+    </div>
   )
 }
 
@@ -988,32 +1555,125 @@ function CalendarScreen() {
 
 /* ---------- Settings ---------- */
 
+const THEME_OPTIONS = [
+  {
+    label: 'System',
+    icon: (
+      <>
+        <path d="M12 4.2v1.4M12 18.4v1.4M4.2 12h1.4M18.4 12h1.4M6.5 6.5l1 1M16.5 16.5l1 1M17.5 6.5l-1 1M7.5 16.5l-1 1" />
+        <circle cx="12" cy="12" r="3.4" />
+      </>
+    ),
+  },
+  {
+    label: 'Light',
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="3.6" />
+        <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" />
+      </>
+    ),
+  },
+  {
+    label: 'Dark',
+    icon: <path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7Z" />,
+  },
+]
+const REMINDER_OPTIONS = ['On the day', '1 day before', '3 days before', '1 week before']
+
 function SettingsScreen() {
-  const [reminders, setReminders] = useState(true)
+  const [themeChoice, setThemeChoice] = useState('Dark')
+  const [currency, setCurrency] = useState('USD')
+  const [reminder, setReminder] = useState('1 day before')
+  const [openMenu, setOpenMenu] = useState<'currency' | 'reminder' | null>(null)
+
+  const selectedCurrency = CURRENCIES.find((entry) => entry.code === currency) ?? CURRENCIES[1]
+
+  const closeMenuIfOutside = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setOpenMenu(null)
+    }
+  }
 
   return (
     <>
-      <div className="screen-head-row">
-        <h3 className="screen-title">Settings</h3>
+      <p className="settings-section">Appearance</p>
+      <div className="mock-card settings-card">
+        <div className="seg" role="group" aria-label="Theme">
+          {THEME_OPTIONS.map((option) => (
+            <button
+              key={option.label}
+              type="button"
+              className={themeChoice === option.label ? 'active' : undefined}
+              aria-pressed={themeChoice === option.label}
+              onClick={() => setThemeChoice(option.label)}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {option.icon}
+              </svg>
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
 
+      <p className="settings-section">Display currency</p>
       <div className="mock-card settings-card">
-        <div className="setting-row">
-          <div className="setting-copy">
-            <span className="setting-name">Renewal reminders</span>
-            <span className="setting-sub">Scheduled locally on your device</span>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={reminders}
-            aria-label="Renewal reminders"
-            className={`switch${reminders ? ' on' : ''}`}
-            onClick={() => setReminders((value) => !value)}
-          >
-            <span className="switch-thumb" />
-          </button>
-        </div>
+        <PickerField
+          label="Display currency"
+          hideLabel
+          value={`${selectedCurrency.symbol}  ${selectedCurrency.name}`}
+          open={openMenu === 'currency'}
+          onToggle={() => setOpenMenu((current) => (current === 'currency' ? null : 'currency'))}
+          onBlur={closeMenuIfOutside}
+        >
+          {CURRENCIES.map((entry) => (
+            <MenuButton
+              key={entry.code}
+              selected={entry.code === currency}
+              onSelect={() => {
+                setCurrency(entry.code)
+                setOpenMenu(null)
+              }}
+            >
+              <span className="picker-symbol">{entry.symbol}</span>
+              <span className="picker-item-label">{entry.name}</span>
+            </MenuButton>
+          ))}
+        </PickerField>
+      </div>
+
+      <p className="settings-section">Default reminder timing</p>
+      <div className="mock-card settings-card">
+        <PickerField
+          label="Default reminder timing"
+          hideLabel
+          value={reminder}
+          open={openMenu === 'reminder'}
+          onToggle={() => setOpenMenu((current) => (current === 'reminder' ? null : 'reminder'))}
+          onBlur={closeMenuIfOutside}
+        >
+          {REMINDER_OPTIONS.map((option) => (
+            <MenuButton
+              key={option}
+              selected={option === reminder}
+              onSelect={() => {
+                setReminder(option)
+                setOpenMenu(null)
+              }}
+            >
+              <span className="picker-item-label">{option}</span>
+            </MenuButton>
+          ))}
+        </PickerField>
       </div>
     </>
   )
@@ -1024,14 +1684,32 @@ function SettingsScreen() {
    be explored with the in-phone navigation.
    ============================================================ */
 
-export function HomeMockup({ label }: { label?: string }) {
-  return <Phone initial="home" label={label} />
+export function HomeMockup({
+  label,
+  interactive = true,
+}: {
+  label?: string
+  interactive?: boolean
+}) {
+  return <Phone initial="home" label={label} interactive={interactive} />
 }
 
-export function SubscriptionsMockup({ label }: { label?: string }) {
-  return <Phone initial="subs" label={label} />
+export function SubscriptionsMockup({
+  label,
+  interactive = true,
+}: {
+  label?: string
+  interactive?: boolean
+}) {
+  return <Phone initial="subs" label={label} interactive={interactive} />
 }
 
-export function CalendarMockup({ label }: { label?: string }) {
-  return <Phone initial="calendar" label={label} />
+export function CalendarMockup({
+  label,
+  interactive = true,
+}: {
+  label?: string
+  interactive?: boolean
+}) {
+  return <Phone initial="calendar" label={label} interactive={interactive} />
 }
