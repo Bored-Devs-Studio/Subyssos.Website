@@ -35,15 +35,6 @@
         var t = localStorage.getItem('subyssos-theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
       } catch (e) {}
-      // Strip trailing slashes on deep links so relative asset URLs resolve
-      // (must run before the bundle <script> tag is parsed).
-      try {
-        var p = location.pathname
-        if (p.length > 1 && p.charAt(p.length - 1) === '/' &&
-            !/^(\/Subyssos\.Website)?\/$/.test(p)) {
-          history.replaceState(null, '', p.replace(/\/+$/, '') + location.search + location.hash)
-        }
-      } catch (e) {}
     </script>
     <script type="application/ld+json">
       {

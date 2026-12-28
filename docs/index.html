@@ -35,15 +35,6 @@
         var t = localStorage.getItem('subyssos-theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
       } catch (e) {}
-      // Strip trailing slashes on deep links so relative asset URLs resolve
-      // (must run before the bundle <script> tag is parsed).
-      try {
-        var p = location.pathname
-        if (p.length > 1 && p.charAt(p.length - 1) === '/' &&
-            !/^(\/Subyssos\.Website)?\/$/.test(p)) {
-          history.replaceState(null, '', p.replace(/\/+$/, '') + location.search + location.hash)
-        }
-      } catch (e) {}
     </script>
     <script type="application/ld+json">
       {
@@ -57,8 +48,8 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Bgh6Ece9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BF18kjWU.css">
+    <script type="module" crossorigin src="/assets/index-VTQ4e2Ti.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BF18kjWU.css">
   </head>
   <body>
     <div id="root"></div>

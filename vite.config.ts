@@ -1,36 +1,39 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const out = fileURLToPath(new URL('./docs', import.meta.url))
 
 /**
- * Copies docs/index.html to docs/404.html so client-side routing works on
- * GitHub Pages (and any host that serves a custom 404 page for unknown paths).
- * `_redirects` (Netlify/Cloudflare) and `.htaccess` (Apache) cover the rest.
+ * Static-host routing for the SPA:
+ * - docs/404.html -> client-side router handles unknown paths on GitHub Pages
+ * - docs/<route>/index.html -> real 200 responses for deep links like /privacy
+ *   (GitHub Pages has no rewrite rules, so each route gets its own HTML shell)
  */
-function spaFallback(): Plugin {
+function spaRoutes(routes: string[]): Plugin {
   return {
-    name: 'spa-fallback',
+    name: 'spa-routes',
     apply: 'build',
     closeBundle() {
       copyFileSync(`${out}/index.html`, `${out}/404.html`)
-      console.log('docs/404.html written (SPA fallback)')
+      for (const route of routes) {
+        mkdirSync(`${out}/${route}`, { recursive: true })
+        copyFileSync(`${out}/index.html`, `${out}/${route}/index.html`)
+      }
+      console.log(`SPA fallbacks written: 404.html, ${routes.map((r) => `${r}/index.html`).join(', ')}`)
     },
   }
 }
 
 export default defineConfig({
   // Build into docs/ so legacy GitHub Pages ("deploy from branch", main /docs)
-  // serves the site without any settings change. Switch to the Actions
-  // deployment (see README) and change this back to 'dist' if preferred.
+  // serves the site without any settings change.
   build: {
     outDir: 'docs',
     emptyOutDir: true,
   },
-  // Relative base so the built site works at subyssos.com/, at any sub-path,
-  // and on GitHub Pages project URLs like /Subyssos.Website/ during migration.
-  base: './',
-  plugins: [react(), spaFallback()],
+  // Custom domain subyssos.com is attached, so the site lives at the root.
+  base: '/',
+  plugins: [react(), spaRoutes(['privacy', 'terms', 'support'])],
 })

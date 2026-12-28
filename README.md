@@ -24,28 +24,26 @@ npm run preview    # serve dist/ locally
 
 ## Deploying
 
-The build is portable (relative asset paths + SPA fallbacks for every host):
+The build is portable: root-relative asset paths, plus pre-rendered HTML
+shells for each route (`docs/privacy/index.html`, `docs/terms/index.html`,
+`docs/support/index.html`, and `docs/404.html` for unknown paths) so deep links
+return HTTP 200 without rewrite rules.
 
-- **GitHub Pages (current setup).** This repo's Pages is configured as
-  *deploy from branch* (`main` / `docs`), so the build outputs into **`docs/`**
-  (see `vite.config.ts`). A workflow (`.github/workflows/deploy.yml`) builds
-  and commits `docs/` on every push to `main` — pushing to main publishes the
-  site. The previous static `policy/index.html` is superseded by the `/privacy`
-  route; the legacy project URL
-  (`bored-devs-studio.github.io/Subyssos.Website/…`) keeps working during
-  migration because the router detects the sub-path prefix automatically.
+- **GitHub Pages + `subyssos.com` (current setup).** This repo's Pages is
+  configured as *deploy from branch* (`main` / `docs`), so the build outputs
+  into **`docs/`** (see `vite.config.ts`). A workflow
+  (`.github/workflows/deploy.yml`) builds and commits `docs/` on every push to
+  `main` — pushing to main publishes the site. `public/CNAME` pins the custom
+  domain, and `public/policy/index.html` keeps the old Google Play policy URL
+  redirecting to `/privacy`.
 
-  **Custom domain (`subyssos.com`, bought at Nominalia).** Configure DNS
-  *first*, because adding the custom domain makes GitHub Pages redirect the
-  `bored-devs-studio.github.io/Subyssos.Website/` URLs to it:
-  - `subyssos.com` A records → `185.199.108.153`, `185.199.109.153`,
-    `185.199.110.153`, `185.199.111.153`
-  - `www.subyssos.com` CNAME → `bored-devs-studio.github.io`
-  - Then in **Settings → Pages → Custom domain** enter `subyssos.com` and
-    enforce HTTPS once the certificate is issued. Add `subyssos.com` to
-    `public/CNAME` (and commit) to pin it in the repo afterwards. Do **not**
-    add the `CNAME` file before DNS is pointed at GitHub — it auto-attaches the
-    domain and breaks the legacy `github.io` URLs meanwhile.
+  DNS lives at Nominalia: `subyssos.com` has four `A` records pointing at
+  GitHub Pages (`185.199.108.153`, `.109`, `.110`, `.111.153`) and
+  `www.subyssos.com` is a `CNAME` to `bored-devs-studio.github.io`. If the
+  custom domain is ever re-attached, set up DNS **before** adding `CNAME` /
+  the custom domain in Settings → Pages — GitHub redirects the old
+  `github.io/Subyssos.Website/` URLs to `subyssos.com` as soon as it is
+  attached.
 
 - **Nominalia (or any Apache shared hosting).** Run `npm run build` and upload
   the **contents of `docs/`** (including `.htaccess`) via FTP/file manager to
