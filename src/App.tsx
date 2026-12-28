@@ -9,17 +9,19 @@ import NotFound from './pages/NotFound'
 
 /** Scrolls to top on navigation, or to the anchored section when a #hash exists. */
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  // `key` changes on every navigation — including clicking a link to the same
+  // /#features URL again — so the scroll also re-runs when the hash is unchanged.
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
     if (hash) {
-      const el = document.getElementById(hash.slice(1))
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (el) {
-        el.scrollIntoView()
+        el.scrollIntoView({ block: 'start' })
         return
       }
     }
     window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [pathname, hash, key])
   return null
 }
 

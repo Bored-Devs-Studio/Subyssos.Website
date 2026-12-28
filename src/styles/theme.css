@@ -516,6 +516,11 @@ h4 {
 
 /* ---------- shared page utilities ---------- */
 
+/* Keep anchored sections clear of the sticky 68px header when scrolled to. */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 .page-section {
   padding: 72px 0 0;
 }
