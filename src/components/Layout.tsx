@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Logo from './Logo'
 import PlayBadge from './PlayBadge'
+import { SUPPORT_EMAIL } from '../site'
 
 function ThemeToggle() {
   const [theme, setTheme] = useState(
@@ -131,7 +132,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div>
               <h4>Support</h4>
               <Link to="/support">Help &amp; FAQ</Link>
-              <a href="mailto:boreddevsstudio@gmail.com">Contact us</a>
+              <a href={`mailto:${SUPPORT_EMAIL}`}>Contact us</a>
             </div>
           </div>
           <div className="footer-legal">
