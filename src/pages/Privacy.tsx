@@ -48,7 +48,7 @@ export default function Privacy() {
         </li>
         <li>
           Your app preferences, for example reminder lead time, budget, display options, and the
-          exchange rates you enter or fetch.
+          exchange rates stored on your device.
         </li>
       </ul>
       <p>
@@ -60,7 +60,7 @@ export default function Privacy() {
       <p>
         Subyssos is designed to work fully offline; everything above is computed on your device
         from the rates it has stored. The one feature that uses the network is the{' '}
-        <strong>Update rates now</strong> button in Settings, which you choose to press. It
+        <strong>Update</strong> pill in Settings, which you choose to press. It
         requests the latest public reference rates from{' '}
         <a href="https://www.exchangerate-api.com/">open.er-api.com</a>, a keyless exchange-rate
         service, sending only the currency code you selected as your display currency (for
